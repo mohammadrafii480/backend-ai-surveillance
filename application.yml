@@ -1,0 +1,54 @@
+server:
+  address: localhost
+  port: 9000
+
+logging:
+  file:
+    path: .
+  # Reduce logging level. Set logging level to warn.
+  level:
+    root: warn
+
+    org:
+      springframework:
+        security: DEBUG
+        web:
+          socket: DEBUG
+
+spring:
+  jpa:
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: jdbc:postgresql://localhost:5432/db_fr_new?target_session_attrs=read-write&sslmode=disable
+    username: db_fr_engine
+    password: Engine2025#
+  servlet:
+    # Enable multipart uploads
+    multipart:
+      enabled: true
+      resolve-lazily: true
+      # Threshold after which files are written to disk.
+      file-size-threshold: 20MB
+      # Max file size.
+      max-file-size: 10000MB
+      # Max Request Size
+      max-request-size: 21500MB
+  mvc:
+    async:
+      request-timeout: -1
+  codec:
+    max-in-memory-size: 1000MB
+  jackson:
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+
